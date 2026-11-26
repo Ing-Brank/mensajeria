@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: mensajeria
+
+app:
+  jwt:
+    # DEBE ser exactamente el mismo secreto que usan los demás microservicios.
+    secret: ${JWT_SECRET:cambia-este-secreto-por-uno-largo-y-seguro-123456}
+
+sms:
+  # "log": simula el envío e imprime el SMS en la consola (ideal para desarrollo).
+  # "twilio": envía SMS reales con Twilio (requiere cuenta y las variables de abajo).
+  provider: ${SMS_PROVIDER:log}
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    from: ${TWILIO_FROM:}
